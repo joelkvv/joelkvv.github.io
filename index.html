@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wognin Kadjo Joël Emmanuel, développeur full stack</title>
+  <meta name="description" content="Portfolio de Wognin Kadjo Joël Emmanuel, étudiant en Master 1 MIAGE à Rennes, en recherche d’un stage de développeur full stack.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="menu">
+  <a class="logo" href="#accueil">Kvv</a>
+  <div>
+    <a href="#projets" data-en="Projects">Projets</a>
+    <a href="#parcours" data-en="Path">Parcours</a>
+    <a href="#competences" data-en="Skills">Compétences</a>
+    <a href="#contact">Contact</a>
+    <button id="mouvement" hidden data-en="Play animations">Activer les animations</button>
+    <button id="langue" aria-label="Switch to English">EN</button>
+    <button id="theme" aria-label="Changer de thème" data-en-label="Switch theme">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========== ACCUEIL + PRÉSENTATION ========== -->
+<section id="accueil">
+  <div class="scene-accueil">
+    <h1>
+      <span class="nom nom-g"><span>Wognin</span> <span>Kadjo</span></span>
+      <span class="nom nom-d"><span>Joël</span> <span>Emmanuel</span></span>
+    </h1>
+    <figure class="photo"><img src="photo.webp" draggable="false" width="838" height="923" alt="Portrait de Wognin Kadjo Joël Emmanuel"></figure>
+    <p class="role" data-en="Full stack developer, Master 1 MIAGE student">Développeur full stack, étudiant en Master 1 MIAGE</p>
+    <div class="actions">
+      <a class="bouton plein" href="#projets" data-en="See my projects">Voir mes projets</a>
+      <a class="bouton" href="#contact" data-en="Contact me">Me contacter</a>
+    </div>
+    <div class="presentation">
+      <p class="phrase" data-en="I build web, desktop and mobile applications, from the data model to the interface.">Je conçois des applications web, desktop et mobile, du modèle de données à l’interface.</p>
+      <p class="suite" data-en="Master 1 MIAGE student at Université de Rennes 1, I am looking for a full stack developer internship in Rennes, starting May 10.">Étudiant en Master 1 MIAGE à l’Université de Rennes 1, je cherche un stage de développeur full stack à Rennes, dès le 10 mai.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJETS ========== -->
+<section id="projets">
+  <div class="cadre">
+    <header class="tete">
+      <h2 data-en="Projects">Projets</h2>
+      <div class="niveaux">
+        <button data-niveau="M1">M1</button>
+        <button data-niveau="AU" data-en="Side project">Hors cursus</button>
+        <button data-niveau="L3">L3</button>
+        <button data-niveau="L2">L2</button>
+        <span class="fil"></span>
+      </div>
+    </header>
+
+    <!-- les projets viennent de projets.js -->
+    <div class="piste"></div>
+  </div>
+</section>
+
+<!-- ========== PARCOURS ========== -->
+<section id="parcours">
+  <h2 data-en="My path">Mon parcours</h2>
+  <ol class="etapes">
+    <svg class="courbe" aria-hidden="true"><path/><path/></svg>
+    <span class="tete-courbe" aria-hidden="true"></span>
+    <li>
+      <p class="annee">2023</p>
+      <h3 data-en="Baccalaureate, series D">Bac D</h3>
+      <p class="lieu">Lycée Classique d’Abidjan</p>
+      <p class="pays">Abidjan, Côte d’Ivoire</p>
+    </li>
+    <li>
+      <p class="annee">2023 – 2026</p>
+      <h3 data-en="Bachelor’s in MIAGE">Licence MIAGE</h3>
+      <p class="lieu">Université Félix Houphouët-Boigny de Cocody</p>
+      <p class="pays">Abidjan, Côte d’Ivoire</p>
+      <p class="double" data-en="Bachelor year 3: double degree with Université de Rennes 1">L3 en double diplôme avec l’Université de Rennes 1</p>
+    </li>
+    <li>
+      <p class="annee" data-en="Now">Actuellement</p>
+      <h3 data-en="Master 1 in MIAGE">Master 1 MIAGE</h3>
+      <p class="lieu">Université de Rennes 1</p>
+      <p class="pays">Rennes, France</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ========== COMPÉTENCES (les logos sont créés par script.js) ========== -->
+<section id="competences">
+  <h2 data-en="Skills">Compétences</h2>
+  <div class="bande"><div class="rail"></div></div>
+  <div class="fiche">
+    <h3></h3><p></p>
+    <button class="bouton" id="rotation" hidden></button>
+  </div>
+  <div class="geante"><div class="rail-geant"></div></div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <h2><a class="geant" href="mailto:kadjo-joel-emmanuel.wognin@etudiant.univ-rennes.fr" data-en="Write to me">Écrivez-moi</a></h2>
+  <p class="dispo" data-en="Available for a full stack internship in Rennes from May 10.">Disponible pour un stage full stack à Rennes dès le 10 mai.</p>
+  <ul>
+    <li><a href="mailto:kadjo-joel-emmanuel.wognin@etudiant.univ-rennes.fr">kadjo-joel-emmanuel.wognin@etudiant.univ-rennes.fr</a></li>
+    <li><a href="https://linkedin.com/in/wognin" target="_blank" rel="noopener">linkedin.com/in/wognin</a></li>
+  </ul>
+  <footer>© 2026 Wognin Kadjo Joël Emmanuel</footer>
+</section>
+
+</main>
+
+<!-- ========== FICHE D'UN PROJET (remplie par script.js) ========== -->
+<dialog aria-labelledby="fiche-titre">
+  <button class="fermer">×</button>
+  <h3 id="fiche-titre"></h3>
+  <p class="poste"></p>
+  <p class="meta"></p>
+  <figure class="visionneuse">
+    <div class="vue"><img alt=""></div>
+    <figcaption><button class="prec">←</button><span aria-live="polite"></span><button class="suiv">→</button></figcaption>
+  </figure>
+  <div class="vignettes"></div>
+  <p class="resume"></p>
+  <div class="colonnes"></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="projets.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
