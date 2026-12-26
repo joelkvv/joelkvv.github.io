@@ -4,6 +4,8 @@
    Un texte s'écrit ["français", "anglais"], ou "texte" s'il est identique.
    scene : les trois captures mises en avant (numéros dans la liste captures,
    en partant de 0 ; la première est la grande).
+   demo et code (facultatifs) : les liens vers le site en ligne et le code source.
+   droit (facultatif) : garde la petite capture du haut à droite.
    ===================================================================== */
 const PROJETS = [
   {
@@ -41,6 +43,26 @@ const PROJETS = [
     fonctions: [["Opérations de base, modulo et changement de signe", "Basic operations, modulo and sign change"], ["Historique : toucher un calcul reprend son résultat", "History: tap an entry to reuse its result"], ["Copie du résultat", "Copy the result"], ["Affichage portrait et paysage", "Portrait and landscape layouts"], ["Gestion des erreurs de calcul", "Calculation error handling"]],
     stack: ["Android"],
     architecture: [["Une disposition d’écran dédiée à chaque orientation", "A dedicated screen layout for each orientation"], ["Un écran séparé pour l’historique", "A separate screen for the history"]],
+  },
+  {
+    nom: "StageTrack", niveau: "AU", couleur: "#1e4fd8", format: "web", dossier: "stagetrack",
+    demo: "https://stagetrack-6tl0.onrender.com", code: "https://github.com/joelkvv/stagetrack",
+    role: ["Développeur full stack", "Full stack developer"],
+    meta: ["Projet personnel, Java 17, Spring Boot 4, React 19", "Personal project, Java 17, Spring Boot 4, React 19"],
+    description: [
+      "Une application pour suivre ses candidatures de stage. Dès l’ouverture, elle indique les entreprises à relancer aujourd’hui. Chacun a son espace privé, et une démonstration déjà remplie permet de l’essayer sans créer de compte.",
+      "An app to keep track of internship applications. As soon as it opens, it shows which companies to follow up with today. Everyone has a private space, and a pre-filled demo lets you try it without an account."],
+    scene: [0, 1, 3], droit: true,
+    captures: [
+      ["1-suivi", "Les candidatures et les entreprises à relancer", "Applications and companies to follow up with"],
+      ["2-candidature", "Modifier une candidature", "Editing an application"],
+      ["3-accueil", "La connexion et l’essai sans compte", "Sign-in and account-free demo"],
+      ["4-api", "La documentation de l’API", "The API documentation"],
+      ["5-mode-sombre", "Le mode sombre", "Dark mode"],
+      ["6-mobile", "La version mobile", "The mobile version"]],
+    fonctions: [["Candidatures : ajout, modification, suppression, filtres et recherche", "Applications: add, edit, delete, filter and search"], ["Liste des entreprises à relancer", "List of companies to follow up with"], ["Statistiques : taux de réponse et envois par mois", "Statistics: response rate and applications per month"], ["Inscription et connexion, données privées pour chaque compte", "Sign-up and sign-in, private data for each account"], ["Démonstration sans compte, effacée après 24 heures", "Account-free demo, deleted after 24 hours"]],
+    stack: ["Java 17", "Spring Boot 4, Spring Security (JWT), JPA", "PostgreSQL, Flyway", "React 19, TypeScript, Vite", "JUnit, Vitest", "Docker, GitHub Actions"],
+    architecture: [["API REST Spring Boot documentée avec Swagger", "Spring Boot REST API documented with Swagger"], ["Accès protégé par jeton JWT : chacun ne lit que ses propres données", "Access protected by a JWT token: users only read their own data"], ["Schéma PostgreSQL versionné avec Flyway", "PostgreSQL schema versioned with Flyway"], ["25 tests automatisés, lancés à chaque envoi du code", "25 automated tests, run on every push"], ["Image Docker déployée sur Render, base hébergée chez Neon", "Docker image deployed on Render, database hosted on Neon"]],
   },
   {
     nom: ["Site vitrine web et CMS", "Showcase website and CMS"], niveau: "AU", couleur: "#0b66b2", format: "web", dossier: "site-cms",
@@ -196,6 +218,8 @@ const SIGNES = [
   `<path data-a="trait" pathLength="1" d="M20 60L110 30 200 70M400 40L500 74 580 24"/><circle data-a="pop" cx="20" cy="60" r="11"/><circle data-a="pop" class="v" cx="110" cy="30" r="14"/><circle data-a="pop" cx="580" cy="24" r="11"/><circle data-a="pop" class="v" cx="500" cy="74" r="14"/>`,
   // calculatrice : les touches sautent
   `<g data-a="pop"><rect class="s" x="6" y="30" width="56" height="56" rx="14"/><path class="clair" d="M22 58h24M34 46v24"/></g><g data-a="pop"><rect class="s" x="538" y="44" width="56" height="56" rx="14"/><path class="clair" d="M555 61l22 22M577 61l-22 22"/></g><g data-a="pop"><rect class="v" x="534" y="320" width="56" height="56" rx="14"/><path class="clair" d="M550 341h24M550 355h24"/></g>`,
+  // candidatures : la lettre part, puis chaque étape avance jusqu’à la réponse
+  `<g data-a="pop"><rect x="6" y="6" width="62" height="42" rx="6"/><path class="clair" d="M12 13l25 19 25-19"/></g><path data-a="trait" pathLength="1" d="M350 386H570"/><circle data-a="pop" cx="350" cy="386" r="12"/><circle data-a="pop" class="v" cx="422" cy="386" r="12"/><circle data-a="pop" class="s" cx="494" cy="386" r="12"/><g data-a="pop"><circle cx="570" cy="386" r="21"/><path class="clair" d="M560 387l7 7 13-15"/></g>`,
   // site : le curseur arrive
   `<path data-a="recule" class="curseur" d="M430 180l22 74 18-28 33-5z"/>`,
   // clinique : l'électrocardiogramme

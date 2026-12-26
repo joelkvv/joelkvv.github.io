@@ -92,6 +92,10 @@ h1 { display: contents; }
 [data-theme="light"] .poste { color: #8a5a00; }
 .projet .meta { color: var(--doux); margin-bottom: 16px; }
 .projet .bouton { margin-top: 24px; }
+.liens { display: flex; flex-wrap: wrap; gap: 12px; }
+.projet .liens .bouton { margin-top: 12px; }
+.liens p { flex-basis: 100%; color: var(--doux); font-size: .92rem; }
+dialog .liens { margin-top: 20px; }
 .anime.large .cadre { height: 100vh; display: flex; flex-direction: column; }
 .anime.large .piste { flex: 1; display: flex; align-items: center; gap: 12vw; width: max-content; padding-block: 0; }
 .anime.large .projet { width: 82vw; flex: none; }
@@ -105,8 +109,8 @@ h1 { display: contents; }
 .e1 { left: 14%; top: 14%; width: 72%; aspect-ratio: 1.6; }
 .e2 { left: 0; bottom: 3%; width: 39%; aspect-ratio: 1.6; }
 .e3 { right: 0; top: 4%; width: 35%; aspect-ratio: 1.6; }
-.projet.web:nth-child(even) .e2 { left: auto; right: 0; }
-.projet.web:nth-child(even) .e3 { right: auto; left: 0; }
+.projet.web.inverse .e2 { left: auto; right: 0; }
+.projet.web.inverse .e3 { right: auto; left: 0; }
 .mobile .ecran { aspect-ratio: 1080 / 2400; border-radius: 18px; border: 4px solid #05070f; }
 .mobile .bloc { inset: 18% 5% 14% 5%; }
 .mobile .e1 { left: 34.5%; top: 1%; width: 31%; }
@@ -254,3 +258,12 @@ footer { margin-top: 48px; font-size: .95rem; }
 #mouvement:hover { background: #f0bd62; }
 @media (max-width: 960px) { #mouvement { position: fixed; z-index: 20; left: var(--marge); right: var(--marge); bottom: 16px; height: 50px; } }
 @media (min-width: 601px) and (max-width: 960px) { #mouvement { left: auto; padding: 0 20px; } }
+/* petits écrans d'ordinateur : le texte se resserre ; le code reste accessible dans la fiche */
+@media (max-height: 640px), (max-width: 1200px) {
+  .anime.large .projet h3 { font-size: 1.7rem; margin-bottom: 8px; }
+  .anime.large .projet .meta { margin-bottom: 8px; }
+  .anime.large .projet .texte { font-size: .94rem; line-height: 1.45; }
+  .anime.large .projet .bouton { margin-top: 12px; padding: 8px 14px; }
+  .anime.large .projet .liens .bouton { margin-top: 10px; }
+  .anime.large .projet .liens .bouton:not(.plein) { display: none; }
+}

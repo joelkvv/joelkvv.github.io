@@ -33,8 +33,8 @@ const COMPETENCES = [
     fr: "Base relationnelle de mes projets : sites de L2 (bibliothèque, ERP), réservation de billets d’avion et MIAGE Health. J’y modélise les données et j’écris les requêtes SQL qui alimentent les écrans et les tableaux de bord.",
     en: "Relational database behind my projects: Bachelor year 2 sites (library, ERP), flight booking and MIAGE Health. I model the data there and write the SQL queries that feed the screens and dashboards." },
   { nom: "PostgreSQL / Supabase", couleur: "#336791", logos: ["postgresql", "supabase"],
-    fr: "PostgreSQL via Supabase (backend hébergé) pour Ataabo : base multi-mutuelles de 31 tables, rôles et migration. C’est mon seul projet en PostgreSQL.",
-    en: "PostgreSQL through Supabase (hosted backend) for Ataabo: a 31-table multi-mutuelle database, roles and migration. It is my only PostgreSQL project." },
+    fr: "PostgreSQL via Supabase (backend hébergé) pour Ataabo : base multi-mutuelles de 31 tables, rôles et migration. Utilisé aussi dans StageTrack, avec Spring Boot et Flyway.",
+    en: "PostgreSQL through Supabase (hosted backend) for Ataabo: a 31-table multi-mutuelle database, roles and migration. Also used in StageTrack, with Spring Boot and Flyway." },
   { nom: "Java", couleur: "#ea2d2e", logos: ["java"],
     fr: "Langage orienté objet de mes applications de bureau. J’y applique la programmation objet, la concurrence et le réseau (MeetSync) ainsi que des modules métiers complexes (MIAGE Health).",
     en: "Object-oriented language behind my desktop applications. I apply OOP, concurrency and networking (MeetSync) as well as complex business modules (MIAGE Health)." },
@@ -63,9 +63,34 @@ const texte = t => (langue === "fr" ? fr(t) : en(t));
 const image = (p, k) => `img/${p.dossier}/${p.captures[k][0]}.jpg`;
 let langue = "fr";
 
+// Les liens vers le site en ligne et le code, pour les projets qui en ont
+const LIENS = {
+  demo: ["Essayer la démo", "Try the demo"],
+  code: ["Voir le code", "View the code"],
+  attente: ["Après une pause, le site met environ une minute à s’ouvrir.", "After a pause, the site takes about a minute to open."],
+};
+function liens(p) {
+  const d = document.createElement("div");
+  d.className = "liens";
+  ["demo", "code"].filter(k => p[k]).forEach(k => {
+    const a = document.createElement("a");
+    a.className = k === "demo" ? "bouton plein" : "bouton";
+    a.href = p[k]; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = texte(LIENS[k]); a.dataset.en = en(LIENS[k]);
+    d.append(a);
+  });
+  if (p.demo) {
+    const n = document.createElement("p");
+    n.textContent = texte(LIENS.attente); n.dataset.en = en(LIENS.attente);
+    d.append(n);
+  }
+  return d;
+}
+
 PROJETS.forEach((p, i) => {
   const a = document.createElement("article");
   a.className = `projet ${p.format}`;
+  a.classList.toggle("inverse", !p.droit && (PROJETS.length - i) % 2 === 0);   // un projet sur deux est inversé, sauf « droit »
   a.dataset.niveau = p.niveau;
   a.style.setProperty("--p", p.couleur);
   a.innerHTML = `
@@ -81,6 +106,7 @@ PROJETS.forEach((p, i) => {
   const ecrire = (s, t) => { $(s, a).textContent = fr(t); $(s, a).dataset.en = en(t); };
   ecrire("h3", p.nom); ecrire(".poste", p.role); ecrire(".meta", p.meta); ecrire(".resume", p.description);
   $$("[data-capture]", a).forEach(b => (b.onclick = () => ouvrir(p, +b.dataset.capture)));
+  if (p.demo || p.code) $(".texte", a).append(liens(p));
   $(".piste").append(a);
 });
 const projets = $$(".projet");
@@ -152,6 +178,8 @@ function ouvrir(p, k) {
   $(".poste", fiche).textContent = texte(p.role);
   $(".meta", fiche).textContent = texte(p.meta);
   $(".resume", fiche).textContent = texte(p.description);
+  $(".liens", fiche)?.remove();
+  if (p.demo || p.code) $(".resume", fiche).after(liens(p));
   $(".vignettes").replaceChildren(...p.captures.map((c, n) => {
     const b = document.createElement("button"), im = new Image();
     im.src = image(p, n); im.alt = c[langue === "fr" ? 1 : 2]; im.loading = "lazy";
@@ -640,7 +668,7 @@ function lancerAnimations() {
       });
       // le fil doré avance jusqu'au niveau en cours : M1 | Hors cursus | L3 | L2
       const fil = gsap.timeline({ scrollTrigger: { trigger: "#projets", start: "top top", end: () => "+=" + distance(), scrub: .5 } });
-      [2, 1, 4, 1].forEach((n, i) => fil.fromTo(".fil", { scaleX: i / 4 }, { scaleX: (i + 1) / 4, duration: n, ease: "none", immediateRender: false }));
+      [2, 2, 4, 1].forEach((n, i) => fil.fromTo(".fil", { scaleX: i / 4 }, { scaleX: (i + 1) / 4, duration: n, ease: "none", immediateRender: false }));
       marquerNiveau("M1");
     } else {
       projets.forEach(p => dessiner(p,
